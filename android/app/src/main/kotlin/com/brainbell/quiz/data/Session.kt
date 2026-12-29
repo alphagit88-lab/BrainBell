@@ -2,6 +2,7 @@ package com.brainbell.quiz.data
 
 import android.content.Context
 import androidx.core.content.edit
+import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -17,7 +18,15 @@ class Session(context: Context) {
   }
 
   fun clear() {
-    prefs.edit { remove("token") }
+    prefs.edit {
+      remove("token")
+      remove("mood") // the next person on this phone must not see it
+    }
     _token.value = null
   }
+
+  /** Today's mood. It stays on this phone. */
+  fun mood(): Mood? = moodOn(LocalDate.now(), prefs.getString("mood", null))
+
+  fun saveMood(mood: Mood) = prefs.edit { putString("mood", moodEntry(mood, LocalDate.now())) }
 }
