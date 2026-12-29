@@ -12,7 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.brainbell.quiz.ui.AuthNavigation
-import com.brainbell.quiz.ui.HomeScreen
+import com.brainbell.quiz.ui.MainNavigation
 import com.brainbell.quiz.ui.theme.BrainBellTheme
 
 class MainActivity : ComponentActivity() {
@@ -28,7 +28,7 @@ class MainActivity : ComponentActivity() {
       BrainBellTheme {
         Surface(Modifier.fillMaxSize()) {
           val token by app.session.token.collectAsStateWithLifecycle()
-          if (token == null) AuthNavigation(app) else HomeScreen(app)
+          if (token == null) AuthNavigation(app) else MainNavigation(app)
         }
       }
     }
