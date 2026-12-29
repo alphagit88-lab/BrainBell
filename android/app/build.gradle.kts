@@ -15,10 +15,17 @@ android {
     targetSdk = 36
     versionCode = 1
     versionName = "1.0"
+    // Same value as GOOGLE_CLIENT_ID in backend/.env. It is an ID, not a secret.
+    buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"${providers.gradleProperty("googleWebClientId").getOrElse("")}\"")
   }
 
   buildTypes {
+    debug {
+      // 10.0.2.2 is your computer, seen from the emulator
+      buildConfigField("String", "API_URL", "\"http://10.0.2.2:8000/api/v1/\"")
+    }
     release {
+      buildConfigField("String", "API_URL", "\"https://yourdomain.com/api/v1/\"")
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
@@ -30,7 +37,7 @@ android {
   buildFeatures {
     compose = true
     aidl = false
-    buildConfig = false
+    buildConfig = true
     shaders = false
   }
 
@@ -54,6 +61,7 @@ dependencies {
   // Arch Components
   implementation(libs.androidx.lifecycle.runtime.compose)
   implementation(libs.androidx.lifecycle.viewmodel.compose)
+  implementation(libs.androidx.navigation.compose)
 
   // Compose
   implementation(libs.androidx.compose.ui)
@@ -61,6 +69,17 @@ dependencies {
   implementation(libs.androidx.compose.material3)
   // Tooling
   debugImplementation(libs.androidx.compose.ui.tooling)
+
+  // Network
+  implementation(libs.retrofit)
+  implementation(libs.retrofit.kotlinx.serialization)
+  implementation(libs.kotlinx.serialization.json)
+
+  // Sign in with Google
+  implementation(libs.androidx.credentials)
+  implementation(libs.androidx.credentials.play.services)
+  implementation(libs.googleid)
+
   // Instrumented tests
   androidTestImplementation(libs.androidx.compose.ui.test.junit4)
   debugImplementation(libs.androidx.compose.ui.test.manifest)

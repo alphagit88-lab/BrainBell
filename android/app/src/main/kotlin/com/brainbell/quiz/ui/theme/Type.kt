@@ -1,36 +1,32 @@
 package com.brainbell.quiz.ui.theme
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.brainbell.quiz.R
 
-// Set of Material typography styles to start with
+@OptIn(ExperimentalTextApi::class)
+private val Nunito =
+  FontFamily(
+    listOf(600, 700, 800).map {
+      Font(R.font.nunito, FontWeight(it), variationSettings = FontVariation.Settings(FontVariation.weight(it)))
+    }
+  )
+
+private fun nunito(weight: Int, size: Int, lineHeight: Int) =
+  TextStyle(fontFamily = Nunito, fontWeight = FontWeight(weight), fontSize = size.sp, lineHeight = lineHeight.sp)
+
 val Typography =
   Typography(
-    bodyLarge =
-      TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.5.sp,
-      )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
+    headlineLarge = nunito(800, 32, 40),
+    titleLarge = nunito(700, 22, 30),
+    bodyLarge = nunito(600, 18, 26),
+    bodySmall = nunito(600, 16, 22),
+    labelLarge = nunito(700, 18, 24),
+    labelMedium = nunito(700, 16, 22),
   )
