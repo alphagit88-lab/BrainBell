@@ -14,6 +14,10 @@ return [
     |
     */
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'), // the "Web application" client
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
