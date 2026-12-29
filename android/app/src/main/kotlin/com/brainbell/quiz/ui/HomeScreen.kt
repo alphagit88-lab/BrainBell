@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.brainbell.quiz.R
+import com.brainbell.quiz.data.Mood
 import com.brainbell.quiz.data.Question
 import com.brainbell.quiz.data.closesLabel
 import com.brainbell.quiz.data.dayLabel
@@ -52,7 +53,7 @@ import java.time.LocalTime
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(vm: HomeViewModel, onOpen: (Long) -> Unit) {
+fun HomeScreen(vm: HomeViewModel, mood: Mood?, onMood: () -> Unit, onOpen: (Long) -> Unit) {
   val questions = vm.questions
 
   PullToRefreshBox(isRefreshing = vm.busy && questions != null, onRefresh = vm::refresh, Modifier.fillMaxSize()) {
@@ -115,7 +116,13 @@ fun HomeScreen(vm: HomeViewModel, onOpen: (Long) -> Unit) {
       item {
         PairRow {
           FeatureTile("Brain Spark", R.drawable.ic_bulb, SparkText, Modifier.weight(1f).fillMaxHeight())
-          FeatureTile("Mood Check-in", R.drawable.ic_smile, ErrorText, Modifier.weight(1f).fillMaxHeight())
+          FeatureTile(
+            "Mood Check-in",
+            R.drawable.ic_smile,
+            ErrorText,
+            Modifier.weight(1f).fillMaxHeight().clip(Rounded).clickable(onClick = onMood),
+            if (mood == null) "Tap how you feel" else "${mood.emoji} ${mood.label}",
+          )
         }
       }
 
@@ -175,12 +182,18 @@ fun StatCard(label: String, value: String, @DrawableRes icon: Int, modifier: Mod
   }
 }
 
-// shortcut: not tappable yet, give each tile its live status and screen as that feature is built
+// shortcut: tiles without a status are not built yet, give each its status and screen as that feature is built
 @Composable
-private fun FeatureTile(title: String, @DrawableRes icon: Int, color: Color, modifier: Modifier) {
+private fun FeatureTile(
+  title: String,
+  @DrawableRes icon: Int,
+  color: Color,
+  modifier: Modifier,
+  status: String = "Coming soon",
+) {
   AppCard(modifier.semantics(mergeDescendants = true) {}) {
     IconText(title, icon, color)
-    Text("Coming soon", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(status, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
   }
 }
 

@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -42,6 +43,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.brainbell.quiz.QuizApp
 import com.brainbell.quiz.R
+import com.brainbell.quiz.data.Mood
 import com.brainbell.quiz.ui.theme.SparkText
 
 /** Everything a logged-in user sees. */
@@ -53,8 +55,24 @@ fun MainNavigation(app: QuizApp) {
     composable("main") {
       val vm = viewModel { HomeViewModel(app.api) }
       // Also runs when coming back from a question, so an answered one moves to "Past"
-      LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.refresh() }
-      Tabs(app, vm, onOpen = { nav.navigate("question/$it") })
+      var mood by remember { mutableStateOf(app.session.mood()) }
+      LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        vm.refresh()
+        mood = app.session.mood()
+      }
+      Tabs(app, vm, mood, onMood = { nav.navigate("mood") }, onOpen = { nav.navigate("question/$it") })
+    }
+    composable("mood") {
+      var mood by remember { mutableStateOf(app.session.mood()) }
+      LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { mood = app.session.mood() } // a new day starts empty
+      MoodScreen(
+        mood,
+        onPick = {
+          app.session.saveMood(it)
+          mood = it
+        },
+        onBack = { nav.popBackStack() },
+      )
     }
     composable("question/{id}", listOf(navArgument("id") { type = NavType.LongType })) { entry ->
       val id = entry.arguments!!.getLong("id")
@@ -64,12 +82,12 @@ fun MainNavigation(app: QuizApp) {
 }
 
 @Composable
-private fun Tabs(app: QuizApp, vm: HomeViewModel, onOpen: (Long) -> Unit) {
+private fun Tabs(app: QuizApp, vm: HomeViewModel, mood: Mood?, onMood: () -> Unit, onOpen: (Long) -> Unit) {
   var onProfile by rememberSaveable { mutableStateOf(false) }
 
   Column(Modifier.fillMaxSize()) {
     Box(Modifier.weight(1f).statusBarsPadding()) {
-      if (onProfile) ProfileScreen(viewModel { ProfileViewModel(app.api, app.session::clear) }, vm) else HomeScreen(vm, onOpen)
+      if (onProfile) ProfileScreen(viewModel { ProfileViewModel(app.api, app.session::clear) }, vm) else HomeScreen(vm, mood, onMood, onOpen)
     }
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     Row(

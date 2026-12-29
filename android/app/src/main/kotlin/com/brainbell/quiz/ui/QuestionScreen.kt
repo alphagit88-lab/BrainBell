@@ -61,7 +61,7 @@ fun QuestionScreen(vm: QuestionViewModel, onBack: () -> Unit) {
 
 /** Scrolling content with the main button always in view. */
 @Composable
-private fun PageWithButton(
+fun PageWithButton(
   button: @Composable () -> Unit,
   horizontalAlignment: Alignment.Horizontal = Alignment.Start,
   content: @Composable ColumnScope.() -> Unit,
