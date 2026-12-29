@@ -24,8 +24,10 @@ private fun nunito(weight: Int, size: Int, lineHeight: Int) =
 val Typography =
   Typography(
     headlineLarge = nunito(800, 32, 40),
+    headlineSmall = nunito(700, 24, 32), // dialog titles
     titleLarge = nunito(700, 22, 30),
     bodyLarge = nunito(600, 18, 26),
+    bodyMedium = nunito(600, 18, 26), // dialog text, kept as large as the rest
     bodySmall = nunito(600, 16, 22),
     labelLarge = nunito(700, 18, 24),
     labelMedium = nunito(700, 16, 22),

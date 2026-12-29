@@ -8,10 +8,13 @@ import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import retrofit2.HttpException
+import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.HTTP
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -24,6 +27,8 @@ interface Api {
   @POST("auth/logout") suspend fun logout()
 
   @GET("me") suspend fun me(): Envelope<Profile>
+  @PATCH("me") suspend fun updateName(@Body body: NameBody): Envelope<Profile>
+  @HTTP(method = "DELETE", path = "me", hasBody = true) suspend fun deleteAccount(@Body body: PasswordBody): Response<Unit>
 
   @GET("questions") suspend fun questions(@Query("page") page: Int): QuestionPage
   @GET("questions/{id}") suspend fun question(@Path("id") id: Long): Envelope<Question>
@@ -44,8 +49,9 @@ fun messageFor(e: Exception): String {
   if (e is IOException) return "No connection. Check your internet and try again."
   if (e is HttpException) {
     if (e.code() == 404) return "This question is not available."
-    val serverText = parseApiError(e.response()?.errorBody()?.string()).message
-    if (e.code() == 403 && serverText.isNotEmpty()) return serverText // blocked account
+    val error = parseApiError(e.response()?.errorBody()?.string())
+    if (e.code() == 422) error.errors.values.firstOrNull()?.firstOrNull()?.let { return it }
+    if (e.code() == 403 && error.message.isNotEmpty()) return error.message // blocked account
   } else {
     Log.e("Api", "Unexpected error", e)
   }

@@ -1,6 +1,5 @@
 package com.brainbell.quiz.ui
 
-import android.util.Log
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -15,10 +14,8 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,7 +23,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -35,8 +31,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -49,9 +43,6 @@ import androidx.navigation.navArgument
 import com.brainbell.quiz.QuizApp
 import com.brainbell.quiz.R
 import com.brainbell.quiz.ui.theme.SparkText
-import java.io.IOException
-import kotlinx.coroutines.launch
-import retrofit2.HttpException
 
 /** Everything a logged-in user sees. */
 @Composable
@@ -78,7 +69,7 @@ private fun Tabs(app: QuizApp, vm: HomeViewModel, onOpen: (Long) -> Unit) {
 
   Column(Modifier.fillMaxSize()) {
     Box(Modifier.weight(1f).statusBarsPadding()) {
-      if (onProfile) ProfileScreen(app, vm) else HomeScreen(vm, onOpen)
+      if (onProfile) ProfileScreen(viewModel { ProfileViewModel(app.api, app.session::clear) }, vm) else HomeScreen(vm, onOpen)
     }
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     Row(
@@ -109,34 +100,5 @@ private fun RowScope.TabButton(text: String, @DrawableRes icon: Int, selected: B
   ) {
     Icon(painterResource(icon), null, Modifier.size(24.dp), color)
     Text(text, color = color, style = MaterialTheme.typography.labelLarge)
-  }
-}
-
-// shortcut: name and log out only, replace with the full Profile design in its own step
-@Composable
-private fun ProfileScreen(app: QuizApp, vm: HomeViewModel) {
-  val scope = rememberCoroutineScope()
-
-  Column(
-    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
-    verticalArrangement = Arrangement.spacedBy(16.dp),
-  ) {
-    Text("Profile", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
-    vm.profile?.let {
-      Text(it.name, style = MaterialTheme.typography.titleLarge)
-      Text(it.email, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-    SecondaryButton("Log out") {
-      scope.launch {
-        try {
-          app.api.logout()
-        } catch (e: IOException) {
-          Log.w("Profile", "Logged out on this phone only", e)
-        } catch (e: HttpException) {
-          Log.w("Profile", "Logged out on this phone only", e)
-        }
-        app.session.clear()
-      }
-    }
   }
 }

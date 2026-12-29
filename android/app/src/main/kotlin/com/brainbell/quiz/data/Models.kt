@@ -28,6 +28,10 @@ data class GoogleBody(
 
 @Serializable data class EmailBody(val email: String)
 
+@Serializable data class NameBody(val name: String)
+
+@Serializable data class PasswordBody(val password: String)
+
 @Serializable data class TokenResponse(val token: String)
 
 @Serializable
@@ -35,6 +39,7 @@ data class Profile(
   val id: Long,
   val name: String,
   val email: String,
+  @SerialName("has_password") val hasPassword: Boolean, // false for Google accounts
   val points: Int,
   val answered: Int,
   val correct: Int,

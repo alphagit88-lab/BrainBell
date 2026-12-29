@@ -168,7 +168,7 @@ private fun PastCard(question: Question, onClick: () -> Unit) {
 }
 
 @Composable
-private fun StatCard(label: String, value: String, @DrawableRes icon: Int, modifier: Modifier) {
+fun StatCard(label: String, value: String, @DrawableRes icon: Int, modifier: Modifier) {
   AppCard(modifier.semantics(mergeDescendants = true) {}) {
     IconText(label, icon, MaterialTheme.colorScheme.onSurface)
     Text(value, style = MaterialTheme.typography.headlineLarge)
@@ -191,6 +191,6 @@ private fun SectionTitle(text: String) {
 
 /** Two cards side by side, as tall as the taller one. */
 @Composable
-private fun PairRow(content: @Composable RowScope.() -> Unit) {
+fun PairRow(content: @Composable RowScope.() -> Unit) {
   Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp), content = content)
 }

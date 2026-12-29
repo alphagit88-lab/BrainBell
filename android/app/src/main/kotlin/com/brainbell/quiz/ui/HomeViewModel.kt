@@ -13,8 +13,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class HomeViewModel(private val api: Api) : ViewModel() {
-  var profile by mutableStateOf<Profile?>(null)
-    private set
+  var profile by mutableStateOf<Profile?>(null) // the Profile tab sets it after a name change
 
   /** Null until the first load finishes. */
   var questions by mutableStateOf<List<Question>?>(null)

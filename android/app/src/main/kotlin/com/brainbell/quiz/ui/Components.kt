@@ -55,7 +55,12 @@ import com.brainbell.quiz.ui.theme.SunnyContainer
 internal val Rounded = RoundedCornerShape(20.dp)
 
 @Composable
-fun PrimaryButton(text: String, enabled: Boolean = true, onClick: () -> Unit) {
+fun PrimaryButton(
+  text: String,
+  enabled: Boolean = true,
+  onClick: () -> Unit,
+  color: Color = MaterialTheme.colorScheme.primary,
+) {
   Button(
     onClick = onClick,
     enabled = enabled,
@@ -63,6 +68,7 @@ fun PrimaryButton(text: String, enabled: Boolean = true, onClick: () -> Unit) {
     elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp),
     colors =
       ButtonDefaults.buttonColors(
+        containerColor = color,
         disabledContainerColor = MaterialTheme.colorScheme.secondaryContainer,
         disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
       ),
