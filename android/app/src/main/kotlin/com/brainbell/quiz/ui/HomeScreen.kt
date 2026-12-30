@@ -53,8 +53,16 @@ import java.time.LocalTime
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(vm: HomeViewModel, mood: Mood?, onMood: () -> Unit, onOpen: (Long) -> Unit) {
+fun HomeScreen(
+  vm: HomeViewModel,
+  mood: Mood?,
+  reminders: String,
+  onMood: () -> Unit,
+  onReminders: () -> Unit,
+  onOpen: (Long) -> Unit,
+) {
   val questions = vm.questions
+  val (open, past) = questions.orEmpty().partition { it.canAnswer }
 
   PullToRefreshBox(isRefreshing = vm.busy && questions != null, onRefresh = vm::refresh, Modifier.fillMaxSize()) {
     LazyColumn(
@@ -92,11 +100,7 @@ fun HomeScreen(vm: HomeViewModel, mood: Mood?, onMood: () -> Unit, onOpen: (Long
 
       if (questions == null) {
         if (vm.busy) item { Box(Modifier.fillMaxWidth().padding(32.dp), Alignment.Center) { CircularProgressIndicator() } }
-        return@LazyColumn
-      }
-
-      val (open, past) = questions.partition { it.canAnswer }
-      if (open.isEmpty()) {
+      } else if (open.isEmpty()) {
         item {
           AppCard {
             Text("No new puzzle right now", style = MaterialTheme.typography.titleLarge)
@@ -106,10 +110,17 @@ fun HomeScreen(vm: HomeViewModel, mood: Mood?, onMood: () -> Unit, onOpen: (Long
       }
       items(open, key = { it.id }) { OpenCard(it) { onOpen(it.id) } }
 
+      // Shown without internet too: reminders and mood live on this phone
       item { SectionTitle("Today for you") }
       item {
         PairRow {
-          FeatureTile("Water & Meds", R.drawable.ic_drop, WaterText, Modifier.weight(1f).fillMaxHeight())
+          FeatureTile(
+            "Water & Meds",
+            R.drawable.ic_drop,
+            WaterText,
+            Modifier.weight(1f).fillMaxHeight().clip(Rounded).clickable(onClick = onReminders),
+            reminders,
+          )
           FeatureTile("Events & Tours", R.drawable.ic_calendar, Navy, Modifier.weight(1f).fillMaxHeight())
         }
       }

@@ -120,7 +120,7 @@ fun TextInput(
   onChange: (String) -> Unit,
   hint: String,
   error: String?,
-  contentType: ContentType,
+  contentType: ContentType?,
   modifier: Modifier = Modifier,
   keyboardType: KeyboardType = KeyboardType.Text,
   imeAction: ImeAction = ImeAction.Next,
@@ -163,7 +163,7 @@ private fun InputBox(
   onChange: (String) -> Unit,
   hint: String,
   error: String?,
-  contentType: ContentType,
+  contentType: ContentType?,
   modifier: Modifier,
   keyboardType: KeyboardType,
   imeAction: ImeAction,
@@ -191,7 +191,7 @@ private fun InputBox(
     modifier =
       modifier.heightIn(min = 60.dp).semantics {
         contentDescription = label
-        this.contentType = contentType
+        if (contentType != null) this.contentType = contentType
       },
   )
 }

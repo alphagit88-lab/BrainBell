@@ -2,6 +2,7 @@ package com.brainbell.quiz.data
 
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -19,8 +20,10 @@ fun dayLabel(day: LocalDate, today: LocalDate = LocalDate.now()): String =
     else -> day.format(DateTimeFormatter.ofPattern(if (day.year == today.year) "MMM d" else "MMM d, yyyy"))
   }
 
+fun timeLabel(time: LocalTime): String = time.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+
 fun closesLabel(closes: LocalDateTime, today: LocalDate = LocalDate.now()): String {
-  val time = closes.format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
+  val time = timeLabel(closes.toLocalTime())
   return if (closes.toLocalDate() == today) "Closes $time" else "Closes ${dayLabel(closes.toLocalDate(), today)}, $time"
 }
 
