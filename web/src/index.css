@@ -1,0 +1,61 @@
+@font-face {
+  font-family: Nunito;
+  src: url('./assets/nunito.ttf');
+  font-weight: 200 1000;
+}
+
+/* Same colors as the app, see android/.../ui/theme/Color.kt */
+:root {
+  --primary: #6c4df6;
+  --primary-dark: #5636dd;
+  --surface: #fffdf7;
+  --card: #fff;
+  --line: #e5e0ee;
+  --sunny: #ffefd2;
+  --navy: #1e1b3a;
+  --soft: #56526b;
+  --error: #c0342b;
+  --error-bg: #ffe5e2;
+
+  font: 600 18px/1.45 Nunito, system-ui, sans-serif;
+  color: var(--navy);
+  background: var(--surface);
+}
+
+* { box-sizing: border-box; }
+body, h1, p { margin: 0; }
+h1 { font-size: 32px; font-weight: 800; line-height: 1.25; }
+
+.page { min-height: 100svh; display: grid; place-items: center; padding: 20px; }
+.card {
+  width: 100%;
+  max-width: 440px;
+  display: grid;
+  gap: 20px;
+  padding: 32px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 24px;
+}
+@media (max-width: 480px) { .card { padding: 24px 20px; } }
+
+.center { text-align: center; }
+.soft { color: var(--soft); }
+.row { display: flex; gap: 8px; }
+.mascot { justify-self: center; width: 112px; height: 112px; display: grid; place-items: center; background: var(--sunny); border-radius: 50%; }
+.mascot img { width: 68px; }
+
+label { display: grid; font-weight: 700; }
+label > input, label + .row { margin-top: 8px; }
+input, button { min-height: 56px; padding: 0 16px; font: inherit; border-radius: 16px; }
+input { width: 100%; min-width: 0; color: inherit; background: var(--card); border: 1.5px solid var(--line); }
+input::placeholder { color: var(--soft); opacity: 1; }
+
+button { font-weight: 700; color: #fff; background: var(--primary); border: 1.5px solid transparent; cursor: pointer; }
+button:hover { background: var(--primary-dark); }
+button.secondary { color: var(--navy); background: var(--card); border-color: var(--line); }
+button.secondary:hover { background: var(--surface); }
+button:disabled { opacity: 0.6; cursor: default; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.error { padding: 12px 16px; color: var(--error); background: var(--error-bg); border-radius: 16px; }
