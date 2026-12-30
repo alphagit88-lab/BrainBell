@@ -81,7 +81,12 @@ private fun WelcomeScreen(onRegister: () -> Unit, onLogin: () -> Unit) {
           color = MaterialTheme.colorScheme.onPrimaryContainer,
         )
       }
-      Text("BrainBell", Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
+      Text(
+        "Primelife Club",
+        Modifier.semantics { heading() },
+        style = MaterialTheme.typography.headlineLarge,
+        textAlign = TextAlign.Center,
+      )
       Text(
         "One puzzle. One try.\nHave fun!",
         style = MaterialTheme.typography.titleLarge,
@@ -117,7 +122,7 @@ private fun LoginScreen(vm: AuthViewModel, onBack: () -> Unit, onForgot: () -> U
   val ready = vm.email.isNotBlank() && vm.password.isNotEmpty()
 
   FormScreen(
-    "Log in", "Welcome back to BrainBell.", onBack, vm,
+    "Log in", "Welcome back to Primelife Club.", onBack, vm,
     button = { PrimaryButton(if (vm.busy) "Please wait..." else "Log in", ready && !vm.busy, vm::login) },
   ) {
     EmailInput(vm)
