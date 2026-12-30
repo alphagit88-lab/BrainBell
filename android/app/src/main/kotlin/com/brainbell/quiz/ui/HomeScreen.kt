@@ -59,6 +59,8 @@ fun HomeScreen(
   reminders: String,
   onMood: () -> Unit,
   onReminders: () -> Unit,
+  onEvents: () -> Unit,
+  onSpark: () -> Unit,
   onOpen: (Long) -> Unit,
 ) {
   val questions = vm.questions
@@ -121,12 +123,33 @@ fun HomeScreen(
             Modifier.weight(1f).fillMaxHeight().clip(Rounded).clickable(onClick = onReminders),
             reminders,
           )
-          FeatureTile("Events & Tours", R.drawable.ic_calendar, Navy, Modifier.weight(1f).fillMaxHeight())
+          FeatureTile(
+            "Events & Tours",
+            R.drawable.ic_calendar,
+            Navy,
+            Modifier.weight(1f).fillMaxHeight().clip(Rounded).clickable(onClick = onEvents),
+            when (val count = vm.today?.events?.size) {
+              null -> "See what is on"
+              0 -> "None right now"
+              else -> "$count coming up"
+            },
+          )
         }
       }
       item {
         PairRow {
-          FeatureTile("Brain Spark", R.drawable.ic_bulb, SparkText, Modifier.weight(1f).fillMaxHeight())
+          FeatureTile(
+            "Brain Spark",
+            R.drawable.ic_bulb,
+            SparkText,
+            Modifier.weight(1f).fillMaxHeight().clip(Rounded).clickable(onClick = onSpark),
+            when (val count = vm.today?.puzzles?.size) {
+              null -> "Fun puzzles"
+              0 -> "None today"
+              1 -> "1 puzzle today"
+              else -> "$count puzzles today"
+            },
+          )
           FeatureTile(
             "Mood Check-in",
             R.drawable.ic_smile,
@@ -193,14 +216,13 @@ fun StatCard(label: String, value: String, @DrawableRes icon: Int, modifier: Mod
   }
 }
 
-// shortcut: tiles without a status are not built yet, give each its status and screen as that feature is built
 @Composable
 private fun FeatureTile(
   title: String,
   @DrawableRes icon: Int,
   color: Color,
   modifier: Modifier,
-  status: String = "Coming soon",
+  status: String,
 ) {
   AppCard(modifier.semantics(mergeDescendants = true) {}) {
     IconText(title, icon, color)

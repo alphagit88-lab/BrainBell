@@ -37,6 +37,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -73,16 +75,22 @@ fun MainNavigation(app: QuizApp) {
           status,
           onMood = { nav.navigate("mood") },
           onReminders = { nav.navigate("reminders") },
+          onEvents = { nav.navigate("events") },
+          onSpark = { nav.navigate("spark") },
           onOpen = { nav.navigate("question/$it") },
         )
       }
     }
     composable("reminders") { RemindersScreen(app.reminders, onBack = { nav.popBackStack() }) }
+    composable("events") { EventsScreen(homeViewModel(nav, it), onBack = { nav.popBackStack() }) }
+    composable("spark") { SparkScreen(homeViewModel(nav, it), onBack = { nav.popBackStack() }) }
     composable("mood") {
+      val home = homeViewModel(nav, it)
       var mood by remember { mutableStateOf(app.session.mood()) }
       LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { mood = app.session.mood() } // a new day starts empty
       MoodScreen(
         mood,
+        home.today?.moodMessages.orEmpty(),
         onPick = {
           app.session.saveMood(it)
           mood = it
@@ -96,6 +104,11 @@ fun MainNavigation(app: QuizApp) {
     }
   }
 }
+
+/** Home's own ViewModel, so the pages behind Home show the same data without loading it again. */
+@Composable
+private fun homeViewModel(nav: NavController, entry: NavBackStackEntry): HomeViewModel =
+  viewModel(remember(entry) { nav.getBackStackEntry("main") })
 
 @Composable
 private fun Tabs(app: QuizApp, vm: HomeViewModel, home: @Composable () -> Unit) {

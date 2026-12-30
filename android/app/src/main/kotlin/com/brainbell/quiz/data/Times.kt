@@ -27,6 +27,12 @@ fun closesLabel(closes: LocalDateTime, today: LocalDate = LocalDate.now()): Stri
   return if (closes.toLocalDate() == today) "Closes $time" else "Closes ${dayLabel(closes.toLocalDate(), today)}, $time"
 }
 
+fun eventTime(starts: LocalDateTime, today: LocalDate = LocalDate.now()): String {
+  val day = starts.toLocalDate()
+  val weekday = if (day <= today.plusDays(1)) "" else day.format(DateTimeFormatter.ofPattern("EEE, "))
+  return "$weekday${dayLabel(day, today)}, ${timeLabel(starts.toLocalTime())}"
+}
+
 fun greeting(hour: Int): String =
   when (hour) {
     in 5..11 -> "Good morning,"

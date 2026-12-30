@@ -10,7 +10,7 @@ android {
     version = release(37) { minorApiLevel = 1 }
   }
   defaultConfig {
-    applicationId = "com.brainbell.quiz"
+    applicationId = "com.primelifeclub.app"
     minSdk = 26
     targetSdk = 36
     versionCode = 1

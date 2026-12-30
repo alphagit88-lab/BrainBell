@@ -32,7 +32,7 @@ import com.brainbell.quiz.ui.theme.Sunny
 import com.brainbell.quiz.ui.theme.SunnyContainer
 
 @Composable
-fun MoodScreen(mood: Mood?, onPick: (Mood) -> Unit, onBack: () -> Unit) {
+fun MoodScreen(mood: Mood?, messages: Map<String, String>, onPick: (Mood) -> Unit, onBack: () -> Unit) {
   PageWithButton(
     button = { PrimaryButton("Back to home", onClick = onBack) },
     horizontalAlignment = Alignment.CenterHorizontally,
@@ -54,7 +54,7 @@ fun MoodScreen(mood: Mood?, onPick: (Mood) -> Unit, onBack: () -> Unit) {
     if (mood != null) {
       AppCard(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
         IconText("Checked in", R.drawable.ic_check, SuccessText)
-        Text(mood.message)
+        Text(messages[mood.name.lowercase()] ?: mood.message)
       }
     }
   }

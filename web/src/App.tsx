@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api, ApiError, type Admin } from './api'
+import { Dashboard } from './Dashboard'
 import { LoginPage } from './LoginPage'
 
 export default function App() {
@@ -31,13 +32,5 @@ export default function App() {
       .then(() => setAdmin(null))
       .catch((e: ApiError) => (e.status === 401 ? setAdmin(null) : setError(e.message)))
 
-  return (
-    <main className="page">
-      <div className="card">
-        <h1>Hello, {admin.name}!</h1>
-        <p className="soft">You are logged in. Questions come here next.</p>
-        <button className="secondary" onClick={logOut}>Log out</button>
-      </div>
-    </main>
-  )
+  return <Dashboard admin={admin} onLogOut={logOut} />
 }

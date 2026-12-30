@@ -24,13 +24,17 @@ export async function api<T = void>(path: string, method = 'GET', body?: unknown
   }
 
   const json = await response.json().catch(() => null)
-  if (!response.ok) throw new ApiError(response.status, messageFor(response.status, json?.message))
+  if (!response.ok) {
+    const [firstError] = Object.values<string[]>(json?.errors ?? {}).flat() // `message` adds "(and 2 more errors)"
+    throw new ApiError(response.status, messageFor(response.status, firstError ?? json?.message))
+  }
   return json?.data
 }
 
 function messageFor(status: number, message?: string) {
   if (status === 429) return 'Too many tries. Please wait a minute.'
-  if (status === 403 || status === 422) return message ?? 'This is not allowed.'
+  if (status === 401 || status === 419) return 'You are logged out. Log in again in a new tab, then try again here.'
+  if (status === 403 || status === 409 || status === 422) return message ?? 'This is not allowed.'
   return 'Something went wrong. Please try again.'
 }
 
@@ -38,3 +42,6 @@ function csrfToken() {
   const cookie = document.cookie.split('; ').find((it) => it.startsWith('XSRF-TOKEN='))
   return decodeURIComponent(cookie?.slice('XSRF-TOKEN='.length) ?? '')
 }
+
+export const dateTime = (value: string | null) =>
+  value ? new Date(value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '-'

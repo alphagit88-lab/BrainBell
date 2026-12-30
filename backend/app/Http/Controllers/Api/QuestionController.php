@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\QuestionStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\QuestionResource;
 use App\Models\Answer;
@@ -17,7 +16,7 @@ class QuestionController extends Controller
     public function index(Request $request): AnonymousResourceCollection
     {
         $questions = Question::query()
-            ->whereIn('status', [QuestionStatus::Live, QuestionStatus::Closed])
+            ->visible()
             ->with($this->relationsFor($request))
             ->orderByDesc('opens_at')
             ->orderByDesc('id')
