@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\QuestionStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -37,7 +38,8 @@ class Question extends Model
     /** Rule 3: the server's clock decides. */
     public function isAccepting(): bool
     {
-        return $this->status === QuestionStatus::Live
+        return $this->isVisible()
+            && $this->status !== QuestionStatus::Closed
             && $this->closes_at !== null
             && now()->lt($this->closes_at);
     }
@@ -45,7 +47,18 @@ class Question extends Model
     /** Rule 4: no edits once users can see it. */
     public function isLocked(): bool
     {
-        return in_array($this->status, [QuestionStatus::Live, QuestionStatus::Closed], true);
+        return in_array($this->status, [QuestionStatus::Live, QuestionStatus::Closed], true)
+            || ($this->status === QuestionStatus::Scheduled && $this->opens_at?->lte(now()));
+    }
+
+    /** The same rule as isLocked(): a scheduled question opens by the clock, without waiting for a job. */
+    public function scopeVisible(Builder $query): void
+    {
+        $query->where(fn (Builder $query) => $query
+            ->whereIn('status', [QuestionStatus::Live, QuestionStatus::Closed])
+            ->orWhere(fn (Builder $query) => $query
+                ->where('status', QuestionStatus::Scheduled)
+                ->where('opens_at', '<=', now())));
     }
 
     public function isVisible(): bool

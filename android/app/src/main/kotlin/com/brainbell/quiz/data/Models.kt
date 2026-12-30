@@ -76,6 +76,32 @@ data class MyAnswer(
 @Serializable
 data class PageMeta(@SerialName("current_page") val currentPage: Int, @SerialName("last_page") val lastPage: Int)
 
+/** What the admin has sent for today. */
+@Serializable
+data class Today(
+  val events: List<Event>,
+  val puzzles: List<Puzzle>,
+  @SerialName("mood_messages") val moodMessages: Map<String, String>,
+)
+
+@Serializable
+data class Event(
+  val id: Long,
+  val title: String,
+  val kind: String,
+  val place: String,
+  val details: String?,
+  @SerialName("starts_at") val startsAt: String,
+  val interested: Boolean,
+)
+
+@Serializable data class Puzzle(val id: Long, val kind: String, val body: String, val answer: String)
+
+@Serializable data class InterestedBody(val interested: Boolean)
+
+/** [update] is "none", "optional" or "required". */
+@Serializable data class AppUpdate(val update: String, val message: String?)
+
 /** What Laravel sends with a 4xx reply. */
 @Serializable
 data class ApiError(val message: String = "", val errors: Map<String, List<String>> = emptyMap())

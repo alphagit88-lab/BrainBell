@@ -1,5 +1,9 @@
 package com.brainbell.quiz.ui
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -21,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,6 +42,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -51,6 +58,11 @@ import java.time.LocalDate
 @Composable
 fun MainNavigation(app: QuizApp) {
   val nav = rememberNavController()
+
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    LaunchedEffect(Unit) { if (app.session.shouldAskNotifications()) ask.launch(Manifest.permission.POST_NOTIFICATIONS) }
+  }
 
   NavHost(nav, startDestination = "main") {
     composable("main") {
@@ -73,16 +85,22 @@ fun MainNavigation(app: QuizApp) {
           status,
           onMood = { nav.navigate("mood") },
           onReminders = { nav.navigate("reminders") },
+          onEvents = { nav.navigate("events") },
+          onSpark = { nav.navigate("spark") },
           onOpen = { nav.navigate("question/$it") },
         )
       }
     }
     composable("reminders") { RemindersScreen(app.reminders, onBack = { nav.popBackStack() }) }
+    composable("events") { EventsScreen(homeViewModel(nav, it), onBack = { nav.popBackStack() }) }
+    composable("spark") { SparkScreen(homeViewModel(nav, it), onBack = { nav.popBackStack() }) }
     composable("mood") {
+      val home = homeViewModel(nav, it)
       var mood by remember { mutableStateOf(app.session.mood()) }
       LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { mood = app.session.mood() } // a new day starts empty
       MoodScreen(
         mood,
+        home.today?.moodMessages.orEmpty(),
         onPick = {
           app.session.saveMood(it)
           mood = it
@@ -96,6 +114,11 @@ fun MainNavigation(app: QuizApp) {
     }
   }
 }
+
+/** Home's own ViewModel, so the pages behind Home show the same data without loading it again. */
+@Composable
+private fun homeViewModel(nav: NavController, entry: NavBackStackEntry): HomeViewModel =
+  viewModel(remember(entry) { nav.getBackStackEntry("main") })
 
 @Composable
 private fun Tabs(app: QuizApp, vm: HomeViewModel, home: @Composable () -> Unit) {

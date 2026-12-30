@@ -25,6 +25,13 @@ class Session(context: Context) {
     _token.value = null
   }
 
+  /** True the first time only: asking about notifications again and again is annoying. */
+  fun shouldAskNotifications(): Boolean {
+    val first = !prefs.getBoolean("askedNotifications", false)
+    prefs.edit { putBoolean("askedNotifications", true) }
+    return first
+  }
+
   /** Today's mood. It stays on this phone. */
   fun mood(): Mood? = moodOn(LocalDate.now(), prefs.getString("mood", null))
 

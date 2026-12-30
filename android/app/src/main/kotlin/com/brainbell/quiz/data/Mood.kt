@@ -2,6 +2,7 @@ package com.brainbell.quiz.data
 
 import java.time.LocalDate
 
+/** The messages here show only when none came from the server. */
 enum class Mood(val emoji: String, val label: String, val message: String) {
   Good("😊", "Good", "That's wonderful to hear! Enjoy the rest of your day."),
   Okay("😐", "Okay", "Thanks for sharing. A small walk or a nice drink can brighten the day."),

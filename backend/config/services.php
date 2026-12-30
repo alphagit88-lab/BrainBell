@@ -18,6 +18,12 @@ return [
         'client_id' => env('GOOGLE_CLIENT_ID'), // the "Web application" client
     ],
 
+    'push' => [
+        // The debug app listens to members-test, so testing never reaches real users
+        'topic' => env('APP_ENV') === 'production' ? 'members' : 'members-test',
+        'timezone' => env('PUSH_TIMEZONE', 'Asia/Colombo'), // for the time of the daily puzzle alert
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],
