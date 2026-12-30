@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -43,8 +44,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.brainbell.quiz.QuizApp
 import com.brainbell.quiz.R
-import com.brainbell.quiz.data.Mood
 import com.brainbell.quiz.ui.theme.SparkText
+import java.time.LocalDate
 
 /** Everything a logged-in user sees. */
 @Composable
@@ -56,12 +57,27 @@ fun MainNavigation(app: QuizApp) {
       val vm = viewModel { HomeViewModel(app.api) }
       // Also runs when coming back from a question, so an answered one moves to "Past"
       var mood by remember { mutableStateOf(app.session.mood()) }
+      var today by remember { mutableStateOf(LocalDate.now()) }
+      val reminders by app.reminders.list.collectAsStateWithLifecycle()
       LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         vm.refresh()
         mood = app.session.mood()
+        today = LocalDate.now()
       }
-      Tabs(app, vm, mood, onMood = { nav.navigate("mood") }, onOpen = { nav.navigate("question/$it") })
+      val left = reminders.count { !it.isDone(today) }
+      val status = if (reminders.isEmpty()) "Add a reminder" else if (left == 0) "All done today" else "$left left today"
+      Tabs(app, vm) {
+        HomeScreen(
+          vm,
+          mood,
+          status,
+          onMood = { nav.navigate("mood") },
+          onReminders = { nav.navigate("reminders") },
+          onOpen = { nav.navigate("question/$it") },
+        )
+      }
     }
+    composable("reminders") { RemindersScreen(app.reminders, onBack = { nav.popBackStack() }) }
     composable("mood") {
       var mood by remember { mutableStateOf(app.session.mood()) }
       LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { mood = app.session.mood() } // a new day starts empty
@@ -82,12 +98,12 @@ fun MainNavigation(app: QuizApp) {
 }
 
 @Composable
-private fun Tabs(app: QuizApp, vm: HomeViewModel, mood: Mood?, onMood: () -> Unit, onOpen: (Long) -> Unit) {
+private fun Tabs(app: QuizApp, vm: HomeViewModel, home: @Composable () -> Unit) {
   var onProfile by rememberSaveable { mutableStateOf(false) }
 
   Column(Modifier.fillMaxSize()) {
     Box(Modifier.weight(1f).statusBarsPadding()) {
-      if (onProfile) ProfileScreen(viewModel { ProfileViewModel(app.api, app.session::clear) }, vm) else HomeScreen(vm, mood, onMood, onOpen)
+      if (onProfile) ProfileScreen(viewModel { ProfileViewModel(app.api, app.session::clear) }, vm) else home()
     }
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     Row(

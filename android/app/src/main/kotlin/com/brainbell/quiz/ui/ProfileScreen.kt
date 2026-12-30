@@ -1,8 +1,6 @@
 package com.brainbell.quiz.ui
 
 import android.content.Context
-import android.content.Intent
-import android.provider.Settings
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -120,9 +118,7 @@ private fun NotificationRow() {
 
   AppCard(
     Modifier.clip(Rounded).clickable(role = Role.Button) {
-      context.startActivity(
-        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-      )
+      openNotificationSettings(context)
     }
   ) {
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
@@ -133,7 +129,7 @@ private fun NotificationRow() {
   }
 }
 
-private fun notificationsOn(context: Context) = NotificationManagerCompat.from(context).areNotificationsEnabled()
+fun notificationsOn(context: Context) = NotificationManagerCompat.from(context).areNotificationsEnabled()
 
 @Composable
 private fun EditNameDialog(vm: ProfileViewModel, profile: Profile, onSaved: (Profile) -> Unit, onClose: () -> Unit) {
@@ -196,6 +192,6 @@ private fun DeleteDialog(vm: ProfileViewModel, profile: Profile, onClose: () -> 
 }
 
 @Composable
-private fun DialogButtons(content: @Composable () -> Unit) {
+fun DialogButtons(content: @Composable () -> Unit) {
   Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
 }

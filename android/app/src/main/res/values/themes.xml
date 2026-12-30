@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.BrainBell" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.BrainBell" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Colors Android's own time picker -->
+        <item name="android:colorAccent">#6C4DF6</item>
+    </style>
 </resources>
