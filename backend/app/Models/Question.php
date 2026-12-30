@@ -48,7 +48,7 @@ class Question extends Model
     public function isLocked(): bool
     {
         return in_array($this->status, [QuestionStatus::Live, QuestionStatus::Closed], true)
-            || ($this->status === QuestionStatus::Scheduled && $this->opens_at?->isPast());
+            || ($this->status === QuestionStatus::Scheduled && $this->opens_at?->lte(now()));
     }
 
     /** The same rule as isLocked(): a scheduled question opens by the clock, without waiting for a job. */

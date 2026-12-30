@@ -43,8 +43,7 @@ h1 { font-size: 32px; font-weight: 800; line-height: 1.25; }
 .center { text-align: center; }
 .soft { color: var(--soft); }
 .row { display: flex; gap: 8px; }
-.mascot { justify-self: center; width: 112px; height: 112px; display: grid; place-items: center; background: var(--sunny); border-radius: 50%; }
-.mascot img { width: 68px; }
+.logo { display: block; width: 176px; margin: 0 auto 12px; border-radius: 28px; }
 
 label { display: grid; font-weight: 700; }
 label > input, label > select, label > textarea, label + .row { margin-top: 8px; }
@@ -70,7 +69,7 @@ button:disabled { opacity: 0.6; cursor: default; }
 
 aside { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; gap: 24px; padding: 24px 16px; color: #fff; background: var(--navy); }
 aside .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; }
-aside .brand img { width: 44px; height: 44px; padding: 7px; background: var(--sunny); border-radius: 50%; }
+aside .brand img { width: 44px; height: 44px; }
 aside nav { display: grid; gap: 6px; }
 aside a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 14px; color: #d9d5ee; text-decoration: none; border-radius: 14px; }
 aside a:hover { color: #fff; background: #2f2b52; }

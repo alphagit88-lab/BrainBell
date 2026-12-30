@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1042927220905",
+    "project_id": "primelife-club-android-21192",
+    "storage_bucket": "primelife-club-android-21192.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1042927220905:android:4e668e0ca8c8c1845c51b8",
+        "android_client_info": {
+          "package_name": "com.primelifeclub.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC6IAWidFTyDsG27aCX7-ARXaANicJdRC8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

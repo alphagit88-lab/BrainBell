@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { api, ApiError, type Admin } from './api'
+import logo from './assets/logo.png'
 
 export function LoginPage({ onLogin }: { onLogin: (admin: Admin) => void }) {
   const [email, setEmail] = useState('')
@@ -23,9 +24,8 @@ export function LoginPage({ onLogin }: { onLogin: (admin: Admin) => void }) {
   return (
     <main className="page">
       <form className="card" onSubmit={submit}>
-        <div className="mascot"><img src="/favicon.svg" alt="" /></div>
         <div className="center">
-          <h1>Primelife Club</h1>
+          <h1><img className="logo" src={logo} alt="Primelife Club" /></h1>
           <p className="soft">Log in to manage the app</p>
         </div>
 

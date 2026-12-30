@@ -99,6 +99,9 @@ data class Event(
 
 @Serializable data class InterestedBody(val interested: Boolean)
 
+/** [update] is "none", "optional" or "required". */
+@Serializable data class AppUpdate(val update: String, val message: String?)
+
 /** What Laravel sends with a 4xx reply. */
 @Serializable
 data class ApiError(val message: String = "", val errors: Map<String, List<String>> = emptyMap())

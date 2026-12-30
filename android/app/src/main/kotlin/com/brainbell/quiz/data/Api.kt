@@ -27,6 +27,8 @@ interface Api {
   @POST("auth/forgot-password") suspend fun forgotPassword(@Body body: EmailBody)
   @POST("auth/logout") suspend fun logout()
 
+  @GET("app-version") suspend fun appVersion(@Query("version") version: String): Envelope<AppUpdate>
+
   @GET("me") suspend fun me(): Envelope<Profile>
   @PATCH("me") suspend fun updateName(@Body body: NameBody): Envelope<Profile>
   @HTTP(method = "DELETE", path = "me", hasBody = true) suspend fun deleteAccount(@Body body: PasswordBody): Response<Unit>

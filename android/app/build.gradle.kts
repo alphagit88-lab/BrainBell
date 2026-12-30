@@ -2,6 +2,7 @@ plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.compose.compiler)
   alias(libs.plugins.kotlin.serialization)
+  alias(libs.plugins.google.services)
 }
 
 android {
@@ -79,6 +80,10 @@ dependencies {
   implementation(libs.androidx.credentials)
   implementation(libs.androidx.credentials.play.services)
   implementation(libs.googleid)
+
+  // Notifications
+  implementation(platform(libs.firebase.bom))
+  implementation(libs.firebase.messaging)
 
   // Instrumented tests
   androidTestImplementation(libs.androidx.compose.ui.test.junit4)

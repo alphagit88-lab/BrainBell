@@ -1,11 +1,13 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\AppVersionController as AdminAppVersionController;
 use App\Http\Controllers\Api\Admin\DashboardController;
 use App\Http\Controllers\Api\Admin\EventController;
 use App\Http\Controllers\Api\Admin\MoodMessageController;
 use App\Http\Controllers\Api\Admin\PuzzleController;
 use App\Http\Controllers\Api\Admin\QuestionController as AdminQuestionController;
 use App\Http\Controllers\Api\Admin\SessionController;
+use App\Http\Controllers\Api\AppVersionController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\QuestionController;
@@ -21,6 +23,8 @@ Route::prefix('v1')->group(function () {
         Route::post('google', [AuthController::class, 'google']);
         Route::post('forgot-password', [AuthController::class, 'forgotPassword']);
     });
+
+    Route::get('app-version', AppVersionController::class)->middleware('throttle:60,1');
 
     Route::middleware(['auth:sanctum', EnsureNotBlocked::class, 'throttle:60,1'])->group(function () {
         Route::post('auth/logout', [AuthController::class, 'logout']);
@@ -49,6 +53,9 @@ Route::prefix('v1')->group(function () {
             Route::get('answers', [DashboardController::class, 'answers']);
             Route::get('users', [DashboardController::class, 'users']);
             Route::put('users/{user}/block', [DashboardController::class, 'block']);
+
+            Route::get('app-version', [AdminAppVersionController::class, 'show']);
+            Route::put('app-version', [AdminAppVersionController::class, 'update']);
 
             Route::apiResource('questions', AdminQuestionController::class)->except('index');
             Route::post('questions/{question}/close', [AdminQuestionController::class, 'close']);

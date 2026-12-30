@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { api, dateTime } from './api'
+import { api, ApiError, dateTime } from './api'
 import { Editor, ErrorText, Pages, Percent, Table } from './parts'
 import type { Numbers, Page } from './sections'
 import { useAction, useApi } from './useApi'
@@ -283,5 +283,51 @@ export function Moods() {
         </>
       )}
     />
+  )
+}
+
+type Version = { latest: string; minimum: string; message: string | null }
+
+export function AppVersion() {
+  const { data, error, reload } = useApi<Version>('app-version')
+  const [editing, setEditing] = useState(false)
+
+  async function save(form: FormData) {
+    const body = { ...Object.fromEntries(form), message: form.get('message') || null } as Version
+    if (body.minimum !== data?.minimum && !confirm(`People with a version older than ${body.minimum} cannot use the app until they update. Is version ${body.latest} already in the Play Store?`)) {
+      throw new ApiError(0, 'Not saved.')
+    }
+    await api('app-version', 'PUT', body)
+  }
+
+  if (editing && data) {
+    const version = { required: true, maxLength: 14, inputMode: 'decimal' as const, placeholder: '1.2' }
+    return (
+      <Editor title="Change app version" submits={[{ value: 'save', label: 'Save' }]} onSave={save} onClose={() => { setEditing(false); reload() }}>
+        <p className="soft">First put the new version in the Play Store. Then change the numbers here.</p>
+        <div className="columns">
+          <label>Newest version<input name="latest" {...version} defaultValue={data.latest} autoFocus /></label>
+          <label>Oldest version still allowed<input name="minimum" {...version} defaultValue={data.minimum} /></label>
+        </div>
+        <label>Message (optional)<textarea name="message" maxLength={200} rows={2} placeholder="New puzzles added!" defaultValue={data.message ?? ''} /></label>
+      </Editor>
+    )
+  }
+  return (
+    <>
+      <div><button disabled={!data} onClick={() => setEditing(true)}>Change</button></div>
+      <ErrorText>{error}</ErrorText>
+      {data && (
+        <Table
+          heads={['Who', 'What they see']} empty=""
+          rows={[
+            <tr key="new"><td>Version {data.latest} or newer</td><td>Nothing, the app opens as normal</td></tr>,
+            data.latest !== data.minimum && <tr key="old"><td>From {data.minimum}, but older than {data.latest}</td><td>"Update available", with Update and Later</td></tr>,
+            <tr key="stop"><td>Older than {data.minimum}</td><td>"Please update", they cannot use the app until they do</td></tr>,
+            <tr key="text"><td>Message</td><td>{data.message ?? '-'}</td></tr>,
+          ]}
+        />
+      )}
+    </>
   )
 }

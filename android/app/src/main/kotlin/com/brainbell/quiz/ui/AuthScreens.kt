@@ -1,5 +1,6 @@
 package com.brainbell.quiz.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -22,6 +24,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -68,7 +71,11 @@ private fun WelcomeScreen(onRegister: () -> Unit, onLogin: () -> Unit) {
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
     ) {
-      MascotCircle(168.dp)
+      Image(
+        painterResource(R.drawable.logo),
+        "Primelife Club",
+        Modifier.size(220.dp).clip(RoundedCornerShape(36.dp)).semantics { heading() },
+      )
       Row(
         Modifier.background(MaterialTheme.colorScheme.primaryContainer, CircleShape).padding(horizontal = 16.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -81,12 +88,6 @@ private fun WelcomeScreen(onRegister: () -> Unit, onLogin: () -> Unit) {
           color = MaterialTheme.colorScheme.onPrimaryContainer,
         )
       }
-      Text(
-        "Primelife Club",
-        Modifier.semantics { heading() },
-        style = MaterialTheme.typography.headlineLarge,
-        textAlign = TextAlign.Center,
-      )
       Text(
         "One puzzle. One try.\nHave fun!",
         style = MaterialTheme.typography.titleLarge,

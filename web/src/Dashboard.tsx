@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Admin } from './api'
-import { Events, Moods, Puzzles, Questions } from './manage'
+import { AppVersion, Events, Moods, Puzzles, Questions } from './manage'
 import { Answers, Overview, Users } from './sections'
 
 const sections = [
@@ -11,6 +11,7 @@ const sections = [
   { id: 'mood', name: 'Mood', about: 'The kind words people see after their daily mood check-in', period: false, Section: Moods, icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM8.5 14c1.800 2.400 5.200 2.400 7 0M9 9.500v.2M15 9.500v.2' },
   { id: 'answers', name: 'Answers', about: 'Who answered what', Section: Answers, icon: 'M4 5h16v11H10l-4 4v-4H4zM8.5 10.5l2.5 2.3l4.5-4.6' },
   { id: 'users', name: 'Users', about: 'Everyone who registered', Section: Users, icon: 'M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM4.5 20c.8-3.6 3.6-5 7.5-5s6.7 1.4 7.5 5' },
+  { id: 'version', name: 'App version', about: 'Ask people to update the app on their phone', period: false, Section: AppVersion, icon: 'M7 3h10v18H7zM12 7.5v7M9.300 12l2.700 2.700l2.700-2.700M11 18h2' },
 ]
 
 /** Midnight, `days` - 1 days ago, in the admin's own time zone. */

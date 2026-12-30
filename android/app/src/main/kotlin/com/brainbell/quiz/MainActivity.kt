@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.brainbell.quiz.ui.AuthNavigation
 import com.brainbell.quiz.ui.MainNavigation
+import com.brainbell.quiz.ui.UpdateGate
 import com.brainbell.quiz.ui.theme.BrainBellTheme
 
 class MainActivity : ComponentActivity() {
@@ -27,8 +28,10 @@ class MainActivity : ComponentActivity() {
     setContent {
       BrainBellTheme {
         Surface(Modifier.fillMaxSize()) {
-          val token by app.session.token.collectAsStateWithLifecycle()
-          if (token == null) AuthNavigation(app) else MainNavigation(app)
+          UpdateGate(app.api) {
+            val token by app.session.token.collectAsStateWithLifecycle()
+            if (token == null) AuthNavigation(app) else MainNavigation(app)
+          }
         }
       }
     }

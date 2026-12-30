@@ -3,6 +3,7 @@
 use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 
@@ -38,3 +39,5 @@ Artisan::command('admin:create {email}', function (string $email) {
 
     return 0;
 })->purpose('Create an admin for the admin website');
+
+Schedule::command('alerts:send')->everyMinute()->withoutOverlapping(5);
