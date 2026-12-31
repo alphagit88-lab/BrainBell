@@ -26,7 +26,7 @@ android {
       buildConfigField("String", "API_URL", "\"http://10.0.2.2:8000/api/v1/\"")
     }
     release {
-      buildConfigField("String", "API_URL", "\"https://yourdomain.com/api/v1/\"")
+      buildConfigField("String", "API_URL", "\"https://primelife.itexphere.com/api/v1/\"")
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
